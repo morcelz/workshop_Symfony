@@ -1,0 +1,16 @@
+{
+  "students": [
+    {
+      "id": "1",
+      "firstName": "Ali",
+      "lastName": "Ben Salah",
+      "birthDate": "2000-05-12"
+    },
+    {
+      "id": "7652",
+      "firstName": "mariem",
+      "lastName": "zrelli",
+      "birthDate": "2001-10-06"
+    }
+  ]
+}
