@@ -15,34 +15,37 @@ A full-stack Angular application for managing students with CRUD operations.
 - Node.js (v22.12.0 or higher)
 - npm (11.3.0 or higher)
 - Angular CLI (installed globally)
+- Java 17+
+- Maven 3.9+
 
 ## Setup Instructions
 
-### 1. Install Dependencies
+### 1. Install Frontend Dependencies
 
 ```bash
 npm install
 ```
 
-### 2. Install JSON Server (if not already installed)
+### 2. Prepare the Spring Boot Backend
 
 ```bash
-npm install -g json-server
+cd student-api
+mvn clean package
 ```
 
-### 3. Run JSON Server (Mock Backend)
-
-In one terminal window, start the JSON Server:
+### 3. Run the Backend (H2 In-Memory Database)
 
 ```bash
-json-server --watch db.json --port 3000
+cd student-api
+mvn spring-boot:run
 ```
 
-The API will be available at `http://localhost:3000/students`
+- Base URL: `http://localhost:8081/api/students`
+- H2 Console: `http://localhost:8081/h2` (JDBC URL `jdbc:h2:mem:studentsdb`, user `sa`, blank password)
 
-### 4. Run Angular Development Server
+### 4. Run the Angular Development Server
 
-In another terminal window:
+In a new terminal (from the repo root):
 
 ```bash
 ng serve -o
@@ -55,6 +58,19 @@ npm start
 ```
 
 The app will automatically open in your browser at `http://localhost:4200/`
+
+### 5. (Optional) Switch to PostgreSQL
+
+1. Install PostgreSQL 16+, create a database and user:
+   ```sql
+   CREATE DATABASE studentsdb;
+   CREATE USER studentuser WITH ENCRYPTED PASSWORD 'studentpass';
+   GRANT ALL PRIVILEGES ON DATABASE studentsdb TO studentuser;
+   ```
+2. Update `student-api/src/main/resources/application.properties` with the PostgreSQL settings documented in the file.
+3. Restart the backend: `mvn clean spring-boot:run`.
+
+Your data will now persist in PostgreSQL.
 
 ## Project Structure
 
@@ -73,13 +89,13 @@ src/app/
 
 ## API Endpoints
 
-The app uses JSON Server to mock a REST API:
+The Angular frontend talks to the Spring Boot REST API exposed at `http://localhost:8081/api/students`:
 
-- `GET /students` - Get all students
-- `GET /students/:id` - Get student by ID
-- `POST /students` - Create new student
-- `PUT /students/:id` - Update student
-- `DELETE /students/:id` - Delete student
+- `GET /api/students` - Get all students
+- `GET /api/students/{id}` - Get student by ID
+- `POST /api/students` - Create new student
+- `PUT /api/students/{id}` - Update student
+- `DELETE /api/students/{id}` - Delete student
 
 ## Validation Rules
 

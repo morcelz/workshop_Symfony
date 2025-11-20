@@ -6,7 +6,7 @@ import { Student } from '../models/student.model';
 
 @Injectable({ providedIn: 'root' })
 export class StudentService {
-  private readonly apiUrl = 'http://localhost:3000/students';
+  private readonly apiUrl = 'http://localhost:8082/api/students';
 
   constructor(private http: HttpClient) {}
 
